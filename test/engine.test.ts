@@ -111,7 +111,7 @@ describe("Carve 0.2 engine integration", () => {
       default: { packages: Record<string, { version?: string; resolved?: string }> };
     };
     const pinned = lock.default.packages["node_modules/@markup-carve/carve"];
-    expect(pinned?.resolved).toContain("edd6e00a76729cb086dcb15c38818e1cc34159fb");
+    expect(pinned?.resolved).toContain("f920e3444d2c35a5570659c60be33b50912003d9");
     expect(CARVE_ENGINE_VERSION).toBe(pinned?.version);
     expect(CARVE_SPEC_VERSION).toBe("0.2");
   });
