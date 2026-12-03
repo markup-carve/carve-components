@@ -55,10 +55,10 @@
     "check:packed-types": "node scripts/check-packed-types.mjs"
   },
   "dependencies": {
-    "@markup-carve/carve": "git+https://github.com/markup-carve/carve-js.git#f920e3444d2c35a5570659c60be33b50912003d9"
+    "@markup-carve/carve": "git+https://github.com/markup-carve/carve-js.git#33741febd8dfae2c97ebb780d69732b7811987c1"
   },
   "allowScripts": {
-    "git+https://github.com/markup-carve/carve-js.git#f920e3444d2c35a5570659c60be33b50912003d9": true
+    "git+https://github.com/markup-carve/carve-js.git#33741febd8dfae2c97ebb780d69732b7811987c1": true
   },
   "peerDependencies": {
     "react": ">=18",
