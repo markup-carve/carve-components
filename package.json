@@ -12,7 +12,8 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "docs/usage.md"
   ],
   "exports": {
     "./react": {
