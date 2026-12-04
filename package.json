@@ -1,6 +1,6 @@
 {
   "name": "@markup-carve/carve-components",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "React and Vue components that render Carve markup to safe HTML via carve-js",
   "license": "MIT",
   "author": "Mark Scherer",
@@ -55,10 +55,7 @@
     "check:packed-types": "node scripts/check-packed-types.mjs"
   },
   "dependencies": {
-    "@markup-carve/carve": "git+https://github.com/markup-carve/carve-js.git#c09f4250a541ad80d8aff0028860c839b2504006"
-  },
-  "allowScripts": {
-    "git+https://github.com/markup-carve/carve-js.git#c09f4250a541ad80d8aff0028860c839b2504006": true
+    "@markup-carve/carve": "^0.2.0"
   },
   "peerDependencies": {
     "react": ">=18",

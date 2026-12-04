@@ -8,6 +8,8 @@ entry of their own.
 
 ## [Unreleased]
 
+## 0.2.0 - 2026-12-04
+
 ### Breaking
 
 - The React and Vue components render through the Carve 0.2 engine. The
