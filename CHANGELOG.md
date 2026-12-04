@@ -9,12 +9,11 @@ entry of their own.
 ## [Unreleased]
 
 ## 0.2.0 - 2026-11-27
-
 ### Breaking
 
 - The React and Vue components render through the Carve 0.2 engine. The
   bundled `@markup-carve/carve` is 0.2, and `CARVE_ENGINE_VERSION` reports it
-  (#42, #46).
+  (#42, #44, #46).
 - Component options use the 0.2 `RenderOptions` names, including `rawHtml` and
   `urlPolicy`. The safe defaults disable raw HTML and pin the denied URL
   schemes (#42).
@@ -25,6 +24,10 @@ entry of their own.
 - The `core` entry no longer re-exports the 0.1 engine calls `carveToHtml` and
   `carveToHtmlWithReport`; it re-exports the 0.2 `render` and
   `renderWithDiagnostics` instead (#42).
+
+### Improvements
+
+- Pages render the late Carve 0.2 syntax: leaf extension lines (`::youtube[ID]`), glued div names (`:::note`) and snippets (#51).
 
 ## 0.1.4 - 2026-11-12
 
