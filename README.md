@@ -1,7 +1,7 @@
 # carve-components
 
 React and Vue 3 components that render Carve 0.2 source to safe HTML, powered
-by the pinned carve-js 0.2 engine branch.
+by the bundled carve-js 0.2 engine.
 
 ## Install
 
@@ -101,9 +101,8 @@ carve-js (`@markup-carve/carve`) is a regular `dependency`, but the JavaScript
 does not load it at runtime: `tsup` bundles the engine into this package's
 `dist/` (`noExternal`). The dependency is there for the type declarations,
 which import the engine's `RenderOptions` and `RenderOutput` types, so a
-consumer gets an installed copy that TypeScript resolves. The dependency is
-pinned to a commit on the engine's `main` branch; it is not a registry release.
-The installed git package builds its entries during npm installation.
+consumer gets an installed copy that TypeScript resolves. The installed engine
+package supplies the types used by the declarations.
 
 Because the engine is compiled in, read `CARVE_ENGINE_VERSION` and
 `CARVE_SPEC_VERSION` from the component package to identify its engine and
