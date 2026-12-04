@@ -30,6 +30,10 @@ entry of their own.
 
 - Pages render the late Carve 0.2 syntax: leaf extension lines (`::youtube[ID]`), glued div names (`:::note`) and snippets (#51).
 
+### Tooling
+
+- The engine drift check verifies Git pins and measures their distance from carve-js main (#50).
+
 ## 0.1.4 - 2026-11-12
 
 ### Changed
