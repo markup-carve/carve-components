@@ -27,7 +27,3 @@ The Vue component is available from `@markup-carve/carve-components/vue`.
 
 - [Carve documentation](https://markup-carve.github.io/carve/)
 - [Component usage and security](docs/usage.md)
-
-## License
-
-[MIT](LICENSE)
