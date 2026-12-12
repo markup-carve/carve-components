@@ -8,6 +8,22 @@ entry of their own.
 
 ## [Unreleased]
 
+## 0.2.1 - 2026-12-12
+
+### Fixes
+
+- Fresh installs with the published Carve 0.2.1 engine now build and type-check:
+  component declarations use its public `RenderResult` type instead of the
+  removed `RenderOutput` type (#59; [carve-js 0.2.1](https://github.com/markup-carve/carve-js/releases/tag/0.2.1)).
+
+### Improvements
+
+- The bundled engine and lockfile now use the published Carve 0.2.1 release,
+  so `CARVE_ENGINE_VERSION` reports the engine used by the build
+  (#59; [carve-js 0.2.1](https://github.com/markup-carve/carve-js/releases/tag/0.2.1)).
+- The README points to the online documentation and shows the package and CI
+  status (#56, #57, #58).
+
 ## 0.2.0 - 2026-12-04
 
 ### Breaking

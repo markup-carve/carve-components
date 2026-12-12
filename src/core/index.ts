@@ -4,7 +4,7 @@ import {
   render,
   renderWithDiagnostics,
   type RenderOptions,
-  type RenderOutput,
+  type RenderResult,
 } from "@markup-carve/carve";
 
 /** Version of the engine bundled into the built components. */
@@ -14,7 +14,7 @@ export const CARVE_SPEC_VERSION = "0.2";
 /** The Carve 0.2 HTML render options accepted by both framework components. */
 export type CarveOptions = RenderOptions;
 export type CarveReportOptions = RenderOptions;
-export type CarveRenderResult = RenderOutput;
+export type CarveRenderResult = RenderResult;
 
 /** Explicit secure defaults for HTML injected by the React and Vue components. */
 export const SAFE_DEFAULTS: CarveOptions = {
