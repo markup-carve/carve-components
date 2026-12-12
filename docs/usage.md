@@ -54,7 +54,7 @@ for (const entry of result.diagnostics) {
 }
 ```
 
-The `RenderOutput` result includes parse messages, render losses, and a count of suppressed diagnostics. `strictLosses: true` makes `renderCarveHtml` throw on lost content. The diagnostic call instead returns empty `html` and error diagnostics. A denied link has an empty `href` in the HTML, so use diagnostics when the application must report the loss.
+The `RenderResult` result includes parse messages, render losses, and a count of suppressed diagnostics. `strictLosses: true` makes `renderCarveHtml` throw on lost content. The diagnostic call instead returns empty `html` and error diagnostics. A denied link has an empty `href` in the HTML, so use diagnostics when the application must report the loss.
 
 | Input | Default component output |
 | --- | --- |
@@ -65,7 +65,7 @@ The `RenderOutput` result includes parse messages, render losses, and a count of
 
 ## Bundled engine
 
-`@markup-carve/carve` is a dependency for its `RenderOptions` and `RenderOutput` types. `tsup` bundles the engine into this package, so the component JavaScript does not load it at runtime. The installed engine package supplies the types used by the declarations.
+`@markup-carve/carve` is a dependency for its `RenderOptions` and `RenderResult` types. `tsup` bundles the engine into this package, so the component JavaScript does not load it at runtime. The installed engine package supplies the types used by the declarations.
 
 Read `CARVE_ENGINE_VERSION` and `CARVE_SPEC_VERSION` from any entry point to identify the bundled engine and specification line:
 
