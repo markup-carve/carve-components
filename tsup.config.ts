@@ -11,11 +11,15 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   treeshake: true,
-  // carve-js is ESM-only (no `require` export condition), so we bundle it into
-  // the output. That lets the CJS build work without a runtime `require()` of
-  // an ESM-only package. react/vue stay external (peer deps).
+  // The CJS build bundles the ESM-only engine.
   noExternal: ["@markup-carve/carve"],
   external: ["react", "react-dom", "react/jsx-runtime", "vue"],
+  // Extension factories only work with the engine instance they were loaded with.
+  esbuildOptions(options, { format }) {
+    if (format === "esm") {
+      options.external = [...(options.external ?? []), "@markup-carve/carve"];
+    }
+  },
   outExtension({ format }) {
     return { js: format === "cjs" ? ".cjs" : ".js" };
   },
