@@ -1,14 +1,14 @@
-import enginePackage from "@markup-carve/carve/package.json" with { type: "json" };
 import {
   DEFAULT_DENIED_SCHEMES,
   render,
   renderWithDiagnostics,
+  VERSION,
   type RenderOptions,
   type RenderResult,
 } from "@markup-carve/carve";
 
-/** Version of the engine bundled into the built components. */
-export const CARVE_ENGINE_VERSION: string = enginePackage.version;
+/** Version of the engine that renders the components. */
+export const CARVE_ENGINE_VERSION: string = VERSION;
 export const CARVE_SPEC_VERSION = "0.2";
 
 /** The Carve 0.2 HTML render options accepted by both framework components. */

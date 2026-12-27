@@ -1,6 +1,6 @@
 # Component usage
 
-`@markup-carve/carve-components` has separate React, Vue, and core exports. Import only the framework you use. Each component renders Carve 0.2 source with the bundled `@markup-carve/carve` engine.
+`@markup-carve/carve-components` has separate React, Vue, and core exports. Import only the framework you use. Each component renders Carve 0.2 source with the `@markup-carve/carve` engine.
 
 ## React
 
@@ -63,11 +63,26 @@ The `RenderResult` result includes parse messages, render losses, and a count of
 | A raw HTML block containing `<script>` | Escaped text |
 | A bare `<script>...</script>` line | Escaped text |
 
-## Bundled engine
+## Extensions
 
-`@markup-carve/carve` is a dependency for its `RenderOptions` and `RenderResult` types. `tsup` bundles the engine into this package, so the component JavaScript does not load it at runtime. The installed engine package supplies the types used by the declarations.
+Pass the options that a factory from `@markup-carve/carve/extensions` returns:
 
-Read `CARVE_ENGINE_VERSION` and `CARVE_SPEC_VERSION` from any entry point to identify the bundled engine and specification line:
+```tsx
+import { details } from "@markup-carve/carve/extensions";
+import { Carve } from "@markup-carve/carve-components/react";
+
+const options = details();
+
+<Carve source={src} options={options} />;
+```
+
+Extensions work only when the factories and the components load the same installed copy of `@markup-carve/carve`. If your project depends on the engine directly, use a version range that lets your package manager install one copy.
+
+## Engine
+
+The ES module build imports the installed `@markup-carve/carve` dependency, so it renders with the engine version in your project. The engine is ESM-only, so the CommonJS build bundles a copy instead. Some factories from `@markup-carve/carve/extensions`, such as `details` and `tabs`, do not work with that copy. Use the ES module build for extensions.
+
+Read `CARVE_ENGINE_VERSION` and `CARVE_SPEC_VERSION` from any entry point to identify the engine and specification line:
 
 ```ts
 import { CARVE_ENGINE_VERSION, CARVE_SPEC_VERSION } from "@markup-carve/carve-components/react";
