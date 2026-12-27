@@ -84,7 +84,7 @@ describe("Vue <Carve>", () => {
     expect(a.attributes("href")).toBe("");
   });
 
-  it.each(["textContent", "innerHTML", ".innerHTML", "innerText", "outerHTML"])(
+  it.each(["textContent", "innerHTML", ".innerHTML", "innerText", "outerText", "outerHTML"])(
     "keeps the rendered HTML when a %s attribute is added, changed and removed",
     async (name) => {
       const attrs = ref<Record<string, string>>({});

@@ -41,7 +41,7 @@ export function useCarveHtml(
 }
 
 // The leading dot is Vue's spelling of the `.prop` modifier.
-const CONTENT_ATTRS = /^\.?(?:innerHTML|outerHTML|innerText|textContent)$/;
+const CONTENT_ATTRS = /^\.?(?:innerHTML|outerHTML|innerText|outerText|textContent)$/;
 
 /**
  * `<Carve :source="..." :options="..." :as="..." />` - renders Carve markup as
