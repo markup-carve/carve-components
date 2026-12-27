@@ -45,8 +45,13 @@ type CarveOwnProps<E extends ElementType> = {
   as?: E;
 };
 
+type NoContentProps<E extends ElementType> = E extends string
+  ? { children?: never; dangerouslySetInnerHTML?: never }
+  : unknown;
+
 export type CarveProps<E extends ElementType = "div"> = CarveOwnProps<E> &
-  Omit<ComponentPropsWithoutRef<E>, keyof CarveOwnProps<E>>;
+  Omit<ComponentPropsWithoutRef<E>, keyof CarveOwnProps<E>> &
+  NoContentProps<E>;
 
 interface CarveInnerProps {
   source?: string;

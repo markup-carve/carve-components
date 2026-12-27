@@ -12,7 +12,7 @@ function Document({ src }: { src: string }) {
 }
 ```
 
-`Carve` requires `source`. It accepts `options` (`RenderOptions`), `as` (default `div`), wrapper props such as `className`, `id`, and `style`, and a forwarded `ref`. An HTML wrapper ignores `children`, and every wrapper ignores `dangerouslySetInnerHTML`, because the rendered HTML is the content. `useCarveHtml` returns a memoized HTML string. The component inserts the rendered HTML with `dangerouslySetInnerHTML`.
+`Carve` requires `source`. It accepts `options` (`RenderOptions`), `as` (default `div`), wrapper props such as `className`, `id`, and `style`, and a forwarded `ref`. An HTML wrapper ignores `children`, and every wrapper ignores `dangerouslySetInnerHTML`, because the rendered HTML is the content. The types of an HTML wrapper reject both. `useCarveHtml` returns a memoized HTML string. The component inserts the rendered HTML with `dangerouslySetInnerHTML`.
 
 ## Vue
 
