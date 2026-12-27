@@ -99,4 +99,20 @@ describe("React <Carve>", () => {
     // carve-js blanks dangerous schemes -> href="" (link inert, text kept).
     expect(a?.getAttribute("href")).toBe("");
   });
+
+  it("ignores children and dangerouslySetInnerHTML from untyped callers", () => {
+    const props = {
+      source: "= Hi",
+      id: "doc",
+      dangerouslySetInnerHTML: { __html: "<b>other</b>" },
+    };
+    const { container } = render(createElement(Carve, props, "Fallback"));
+    expect(container.innerHTML).toBe(`<div id="doc">${renderCarveHtml("= Hi")}</div>`);
+  });
+
+  it("passes children on to a custom wrapper", () => {
+    const Wrapper = ({ children }: { children?: string }) => createElement("p", null, children);
+    const { container } = render(createElement(Carve<typeof Wrapper>, { source: "x", as: Wrapper, children: "Note" }));
+    expect(container.innerHTML).toBe("<p>Note</p>");
+  });
 });

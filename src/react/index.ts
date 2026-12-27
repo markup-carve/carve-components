@@ -61,6 +61,8 @@ function CarveInner(
 ): ReactElement {
   const html = useCarveHtml(source ?? "", options);
   const Tag = (as ?? "div") as ElementType;
+  // React refuses an element with both children and inserted HTML.
+  if (typeof Tag === "string") delete rest.children;
   return createElement(Tag, {
     ref,
     ...rest,
@@ -74,7 +76,8 @@ function CarveInner(
  * sanitizes URLs and (with this library's safe defaults) escapes raw HTML, so
  * injecting it via `dangerouslySetInnerHTML` does not reintroduce an XSS
  * vector. Forwards a ref and arbitrary props (`className`, `id`, `style`, ...)
- * to the wrapper.
+ * to the wrapper. Children of an HTML wrapper are ignored: the rendered HTML is
+ * its content.
  */
 export const Carve = forwardRef(CarveInner) as <E extends ElementType = "div">(
   props: CarveProps<E> & { ref?: ForwardedRef<Element> },

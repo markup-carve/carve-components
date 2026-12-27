@@ -26,6 +26,13 @@ describe("SSR (no DOM)", () => {
     expect(out).toContain("<strong>bold</strong>");
   });
 
+  it("React renderToString ignores children", () => {
+    const props = { source: "= Hi", children: "Fallback" };
+    const out = renderToString(createElement(ReactCarve, props));
+    expect(out).toContain("<h1>Hi</h1>");
+    expect(out).not.toContain("Fallback");
+  });
+
   it("Vue server-renderer produces the Carve HTML string", async () => {
     const app = createSSRApp({
       render: () =>

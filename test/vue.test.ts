@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mount } from "@vue/test-utils";
-import { ref } from "vue";
+import { h, nextTick, ref } from "vue";
 import { Carve, useCarveHtml, renderCarveHtml } from "../src/vue/index.js";
 
 describe("Vue <Carve>", () => {
@@ -83,4 +83,19 @@ describe("Vue <Carve>", () => {
     expect(a.exists()).toBe(true);
     expect(a.attributes("href")).toBe("");
   });
+
+  it.each(["textContent", "innerHTML", ".innerHTML", "innerText", "outerText", "outerHTML"])(
+    "keeps the rendered HTML when a %s attribute is added, changed and removed",
+    async (name) => {
+      const attrs = ref<Record<string, string>>({});
+      const wrapper = mount(() => h(Carve, { source: "= Same", ...attrs.value }));
+      for (const next of [{ [name]: "extra" }, { [name]: "<b>other</b>" }, { id: "doc" }]) {
+        attrs.value = next;
+        await nextTick();
+        expect(wrapper.find("h1").text()).toBe("Same");
+        expect(wrapper.element.innerHTML).toBe(renderCarveHtml("= Same"));
+      }
+      expect(wrapper.attributes()).toEqual({ id: "doc" });
+    },
+  );
 });
