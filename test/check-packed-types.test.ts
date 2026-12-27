@@ -19,7 +19,8 @@ if (process.argv[2] === "pack") {
 }
 `;
 
-describe("packed types check", () => {
+// The script and the stand-ins below start POSIX executables.
+describe.skipIf(process.platform === "win32")("packed types check", () => {
   let root: string;
 
   beforeEach(() => {
