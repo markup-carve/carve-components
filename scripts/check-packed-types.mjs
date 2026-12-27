@@ -3,7 +3,7 @@
 // `skipLibCheck: false`. The published declarations import the carve-js engine,
 // so it must arrive as a dependency of the tarball. Run after `npm run build`.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -108,7 +108,7 @@ export const used = [html, value, safe, checked, wrong, ReactCarve, VueCarve];
     failed = true;
   }
 } finally {
-  console.log(`Packed type check workspace: ${work}`);
+  rmSync(work, { recursive: true, force: true });
 }
 
 if (failed) {
