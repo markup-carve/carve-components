@@ -90,6 +90,11 @@ const checked: CarveRenderResult = renderCarveHtmlWithReport("*hi*", options);
 // Fails as an unused directive if the option types collapsed to \`any\`.
 // @ts-expect-error urlPolicy is an object
 const wrong: CarveOptions = { urlPolicy: "yes" };
+ReactCarve({ source: "*hi*", className: "prose" });
+// @ts-expect-error the rendered HTML is the content
+ReactCarve({ source: "*hi*", children: "text" });
+// @ts-expect-error the rendered HTML is the content
+ReactCarve({ source: "*hi*", dangerouslySetInnerHTML: { __html: "" } });
 export const used = [html, value, safe, checked, wrong, ReactCarve, VueCarve];
 `;
   writeFileSync(

@@ -40,16 +40,20 @@ export function useCarveHtml(
   return computed(() => renderCarveHtml(toValue(source), toValue(options)));
 }
 
+// The leading dot is Vue's spelling of the `.prop` modifier.
+const CONTENT_ATTRS = /^\.?(?:innerHTML|outerHTML|innerText|textContent)$/;
+
 /**
  * `<Carve :source="..." :options="..." :as="..." />` - renders Carve markup as
  * sanitized HTML inside a wrapper element (default `<div>`) via `v-html`. The
  * HTML comes from carve-js (URL sanitization on, raw HTML escaped by default),
- * so it is safe to inject. Extra attributes fall through to the wrapper.
+ * so it is safe to inject. Extra attributes fall through to the wrapper, except
+ * those that would replace its content (such as `innerHTML` or `textContent`).
  */
 export const Carve = defineComponent({
   name: "Carve",
-  // Attributes are applied by hand, after the rendered HTML, so a fallthrough
-  // `innerHTML` cannot replace it. Under the default fallthrough an attribute
+  // Attributes are applied by hand, without the ones that set content, so they
+  // cannot replace the rendered HTML. Under the default fallthrough an attribute
   // bag spread onto the component (`v-bind="attrs"`) won that collision and
   // put unsanitized markup in the wrapper, which the React side never allowed.
   inheritAttrs: false,
@@ -70,6 +74,11 @@ export const Carve = defineComponent({
   setup(props) {
     const attrs = useAttrs();
     const html = computed(() => renderCarveHtml(props.source, props.options));
-    return () => h(props.as, { ...attrs, innerHTML: html.value });
+    return () => {
+      const wrapperAttrs = Object.fromEntries(
+        Object.entries(attrs).filter(([name]) => !CONTENT_ATTRS.test(name)),
+      );
+      return h(props.as, { ...wrapperAttrs, innerHTML: html.value });
+    };
   },
 });

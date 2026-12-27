@@ -12,7 +12,7 @@ function Document({ src }: { src: string }) {
 }
 ```
 
-`Carve` requires `source`. It accepts `options` (`RenderOptions`), `as` (default `div`), wrapper props such as `className`, `id`, and `style`, and a forwarded `ref`. `useCarveHtml` returns a memoized HTML string. The component inserts the rendered HTML with `dangerouslySetInnerHTML`.
+`Carve` requires `source`. It accepts `options` (`RenderOptions`), `as` (default `div`), wrapper props such as `className`, `id`, and `style`, and a forwarded `ref`. It takes no children: the types reject `children` and `dangerouslySetInnerHTML`, and the component ignores both at runtime. `useCarveHtml` returns a memoized HTML string. The component inserts the rendered HTML with `dangerouslySetInnerHTML`.
 
 ## Vue
 
@@ -29,7 +29,7 @@ const src = ref("= Hello");
 </template>
 ```
 
-`Carve` requires `source` and accepts `options` and `as` (default `div`). Other attributes fall through to the wrapper. It inserts the rendered HTML as `innerHTML`, equivalent to Vue's `v-html`. `useCarveHtml` accepts a value, ref, or getter and returns a computed HTML string.
+`Carve` requires `source` and accepts `options` and `as` (default `div`). Other attributes fall through to the wrapper, except `innerHTML`, `outerHTML`, `innerText`, and `textContent`, which would replace the rendered content. It inserts the rendered HTML as `innerHTML`, equivalent to Vue's `v-html`. `useCarveHtml` accepts a value, ref, or getter and returns a computed HTML string.
 
 ## Server rendering
 
