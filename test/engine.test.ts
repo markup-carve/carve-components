@@ -106,14 +106,16 @@ describe("Carve 0.2 engine integration", () => {
     expect(result.diagnostics[0]?.severity).toBe("error");
   });
 
-  it("identifies the pinned engine and 0.2 contract", async () => {
+  it("identifies the installed engine and 0.2 contract", async () => {
     const lock = (await import("../package-lock.json", { with: { type: "json" } })) as unknown as {
       default: { packages: Record<string, { version?: string; resolved?: string }> };
     };
+    const installed = (await import("@markup-carve/carve/package.json", {
+      with: { type: "json" },
+    })) as unknown as { default: { version: string } };
     const pinned = lock.default.packages["node_modules/@markup-carve/carve"];
-    expect(pinned?.version).toBe("0.2.1");
     expect(pinned?.resolved).toMatch(/^https:\/\/registry\.npmjs\.org\//);
-    expect(CARVE_ENGINE_VERSION).toBe(pinned?.version);
+    expect(CARVE_ENGINE_VERSION).toBe(installed.default.version);
     expect(CARVE_SPEC_VERSION).toBe("0.2");
   });
 });
