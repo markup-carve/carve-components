@@ -115,6 +115,7 @@ describe("Carve 0.2 engine integration", () => {
     })) as unknown as { default: { version: string } };
     const pinned = lock.default.packages["node_modules/@markup-carve/carve"];
     expect(pinned?.resolved).toMatch(/^https:\/\/registry\.npmjs\.org\//);
+    expect(installed.default.version).toBe(pinned?.version);
     expect(CARVE_ENGINE_VERSION).toBe(installed.default.version);
     expect(CARVE_SPEC_VERSION).toBe("0.2");
   });
