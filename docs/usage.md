@@ -76,11 +76,11 @@ const options = details();
 <Carve source={src} options={options} />;
 ```
 
-Extensions work only when the factories and the components load the same installed copy of `@markup-carve/carve`. If your project depends on the engine directly, use a version range that lets your package manager install one copy.
+Extensions work only when the factories and the components load the same installed copy of `@markup-carve/carve`. This package depends on one exact engine version. If your project depends on the engine directly, use that same version, so your package manager installs one copy. Run `npm ls @markup-carve/carve` to check.
 
 ## Engine
 
-The ES module build imports the installed `@markup-carve/carve` dependency, so it renders with the engine version in your project. The engine is ESM-only, so the CommonJS build bundles a copy instead. Some factories from `@markup-carve/carve/extensions`, such as `details` and `tabs`, do not work with that copy. Use the ES module build for extensions.
+The components need Node.js 20.19 or later, as the engine does. The ES module build imports the installed `@markup-carve/carve` dependency. The engine is ESM-only, so the CommonJS build bundles a copy instead. Some factories from `@markup-carve/carve/extensions`, such as `details` and `tabs`, do not work with that copy. Use the ES module build for extensions.
 
 Read `CARVE_ENGINE_VERSION` and `CARVE_SPEC_VERSION` from any entry point to identify the engine and specification line:
 

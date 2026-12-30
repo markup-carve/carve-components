@@ -8,6 +8,46 @@ entry of their own.
 
 ## [Unreleased]
 
+## 0.2.2 - 2026-12-31
+
+### Breaking
+
+- Node.js 20.19 or later is required, as in the Carve 0.2.4 engine. Update
+  Node.js first (#65).
+- The engine dependency is exactly `@markup-carve/carve` 0.2.4. If your project
+  also lists the engine, set it to `0.2.4`. With another version, two copies are
+  installed and extensions such as `details` come out as plain divs (#65).
+- The React types reject `children` and `dangerouslySetInnerHTML` on `<Carve>`
+  when the wrapper is an HTML element. Neither ever reached the page, so remove
+  the prop. Custom wrapper components keep their own prop types (#63).
+- The ES module build imports the installed `@markup-carve/carve` instead of
+  bundling a copy. Bundlers and Node.js need no change. A page that loads the
+  files without a bundler has to map `@markup-carve/carve` in an import map (#61).
+
+### Fixes
+
+- Extensions such as `details` and `tabs` render in the React and Vue components
+  of the ES module build. They came out as plain divs (#61).
+- `CARVE_ENGINE_VERSION` in the ES module build reports the engine installed in
+  the project (#61).
+- In Vue, attributes such as `textContent` no longer replace the rendered
+  document (#62).
+- In React, children of an HTML wrapper are ignored. They made rendering throw
+  (#62).
+- Engine: a quote in `"Note:"` closes correctly, a tab panel carries the id and
+  classes of its tab, and `parse5` 8.1.1 fixes GHSA-wp8c-jm64-5g84. Re-check
+  pinned HTML (#65; [carve-js 0.2.4](https://github.com/markup-carve/carve-js/releases/tag/0.2.4)).
+
+### Improvements
+
+- Engine: the `tableChart` extension draws charts from pipe tables (#65).
+
+### Tooling
+
+- `npm run check:packed-types` removes its temporary project (#60).
+- CI runs the tests of the Git pin script, and the engine version test follows
+  the installed engine (#65).
+
 ## 0.2.1 - 2026-12-12
 
 ### Fixes

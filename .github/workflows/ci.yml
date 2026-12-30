@@ -49,6 +49,9 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Test the Git pin script
+        run: node --test test/git-engine-pin.test.mjs
+
       # Packs the build and type-checks a fresh consumer with skipLibCheck off.
       # Fails if the engine the declarations import does not arrive with it.
       - name: Packed types
