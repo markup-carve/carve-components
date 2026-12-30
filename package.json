@@ -56,7 +56,7 @@
     "check:packed-types": "node scripts/check-packed-types.mjs"
   },
   "dependencies": {
-    "@markup-carve/carve": "^0.2.1"
+    "@markup-carve/carve": "0.2.4"
   },
   "peerDependencies": {
     "react": ">=18",
