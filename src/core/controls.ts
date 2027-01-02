@@ -25,8 +25,10 @@ export function separateControls(options: CarveOptions | undefined, instance: st
       render: (node, host) =>
         render(
           node,
-          Object.create(host, {
+          Object.defineProperties({}, {
+            ...Object.getOwnPropertyDescriptors(host),
             nextId: {
+              enumerable: true,
               value: (prefix: string, suffixes?: readonly string[]) =>
                 host.nextId(`carve-${encoded(instance)}-${prefix}`, suffixes),
             },

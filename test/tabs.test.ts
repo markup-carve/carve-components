@@ -84,6 +84,16 @@ it("keeps the punctuation of framework ids apart", () => {
   expect(new Set(ids).size).toBe(4);
 });
 
+it("lets a custom renderer copy the host", () => {
+  const options = tabs();
+  const standard = options.renderers!["carve.tabs"]!;
+  const custom = {
+    ...options,
+    renderers: { "carve.tabs": { ...standard, render: (node, host) => standard.render!(node, { ...host }) } },
+  } as typeof options;
+  expect(renderToString(createElement(ReactCarve, { source: TABS, options: custom }))).toMatch(/<input[^>]* id="carve-[^"]*-tabs-1-0"/);
+});
+
 it("React keeps the ids when the source changes", () => {
   const options = tabs();
   const { container, rerender } = render(createElement(ReactCarve, { source: TABS, options }));
