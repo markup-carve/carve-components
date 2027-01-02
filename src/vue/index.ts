@@ -87,10 +87,8 @@ export const Carve = defineComponent({
   },
   setup(props) {
     const attrs = useAttrs();
-    const html = useCarveHtml(
-      () => props.source,
-      () => props.options,
-    );
+    const instance = instanceId();
+    const html = computed(() => renderCarveHtml(props.source, separateControls(props.options, instance)));
     return () => {
       const wrapperAttrs = Object.fromEntries(
         Object.entries(attrs).filter(([name]) => !CONTENT_ATTRS.test(name)),

@@ -59,10 +59,29 @@ describe.each(Object.entries(both))("two %s components with tabs", (_name, twice
     expect(new Set([...document.querySelectorAll("button")].map((button) => button.id)).size).toBe(4);
   });
 
+  it("keep an authored panel id that looks like a generated one", async () => {
+    const out = await twice(TABS.replace("#mine", "#tabs-1"), tabs());
+    expect(out).toMatch(/<div id="tabs-1" class="tab-panel"/);
+  });
+
+  it("keep clear of an authored id", async () => {
+    const taken = /id="([^"]*-tabs-1-1)"/.exec(await twice(TABS, tabs()))![1];
+    const document = page(await twice(`{#${taken}}\n${TABS}`, tabs()));
+    document.querySelectorAll("label")[1]!.click();
+    expect([...document.querySelectorAll("input")].map((input) => input.checked)).toEqual([false, true, true, false]);
+  });
+
   it("keep authored ids and an explicit prefix", async () => {
     expect(await twice(`{#top}\n${TABS}`, tabs())).toMatch(/id="top"[^]*id="mine"/);
     expect(await twice(TABS, { ...tabs(), idPrefix: "x-" })).toContain('id="x-tabs-1-0"');
   });
+});
+
+it("keeps the punctuation of framework ids apart", () => {
+  const ids = ["a.", "a", "a:", "a_2e_"].map((identifierPrefix) =>
+    /<input[^>]* id="([^"]*)"/.exec(renderToString(createElement(ReactCarve, { source: TABS, options: tabs() }), { identifierPrefix }))![1],
+  );
+  expect(new Set(ids).size).toBe(4);
 });
 
 it("React keeps the ids when the source changes", () => {

@@ -76,7 +76,7 @@ const options = details();
 <Carve source={src} options={options} />;
 ```
 
-A component gives the controls of `tabs()` and `codeGroup()` ids and group names of its own, so several components on one page do not change each other's tabs. Headings, footnotes and other anchors keep their ids. Set `idPrefix` to a different value for each component when those can meet too; it then also names the controls. `renderCarveHtml` adds no ids of its own, so a page that calls it several times needs `idPrefix`. With Vue older than 3.5, the ids of the server and the browser can differ.
+A component gives the controls of `tabs()` and `codeGroup()` ids and group names of its own, so several components on one page do not change each other's tabs. Headings, footnotes and other anchors keep their ids. Set `idPrefix` to a different value for each component when those can meet too; it then also names the controls. `renderCarveHtml` adds no ids of its own, so a page that calls it several times needs `idPrefix`. Several React or Vue apps on one page need their own `identifierPrefix` (React) or `app.config.idPrefix` (Vue), because each app counts its ids from the start. With Vue older than 3.5, the ids of the server and the browser can differ.
 
 Extensions work only when the factories and the components load the same installed copy of `@markup-carve/carve`. This package depends on one exact engine version. If your project depends on the engine directly, use that same version, so your package manager installs one copy. Run `npm ls @markup-carve/carve` to check.
 

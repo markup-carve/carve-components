@@ -1,40 +1,11 @@
 import type { CarveOptions } from "./index.js";
 
-type Renderers = NonNullable<CarveOptions["renderers"]>;
-type Renderer = Renderers[string];
-type Output = ReturnType<NonNullable<Renderer["render"]>>;
-
 /** The standard renderers that write form controls, which the browser connects by id and name across the page. */
 const CONTROL_RENDERERS = ["carve.tabs", "carve.codeGroup"];
-const REFERENCES = new Set(["id", "name", "for", "aria-controls", "aria-labelledby"]);
 
-function separated(output: Output, prefix: string): Output {
-  if (output.type !== "element") return output;
-  const generated = new Set<string>();
-  for (const child of output.children ?? []) {
-    if (child.type !== "element" || (child.name !== "input" && child.name !== "button")) continue;
-    for (const [name, value] of child.attributes ?? []) {
-      if ((name !== "id" && name !== "name") || typeof value !== "string") continue;
-      // A panel takes its id from its control, unless the author gave it one, which links may point to.
-      generated.add(value).add(`${value}-panel`).add(value.replace(/-tab-(\d+)$/, "-panel-$1"));
-    }
-  }
-  return {
-    ...output,
-    children: (output.children ?? []).map((child) =>
-      child.type !== "element"
-        ? child
-        : {
-            ...child,
-            attributes: (child.attributes ?? []).map(([name, value]) =>
-              REFERENCES.has(name) && typeof value === "string" && generated.has(value)
-                ? ([name, prefix + value] as const)
-                : ([name, value] as const),
-            ),
-          },
-    ),
-  };
-}
+/** Two ids of a framework never give the same text. */
+const encoded = (id: string): string =>
+  id.replace(/[^A-Za-z0-9-]/g, (char) => `_${char.charCodeAt(0).toString(16)}_`);
 
 /**
  * Keeps the tabs of one component apart from those of the others on the page. Headings and other anchors keep their
@@ -43,12 +14,25 @@ function separated(output: Output, prefix: string): Output {
 export function separateControls(options: CarveOptions | undefined, instance: string): CarveOptions | undefined {
   const renderers = options?.renderers;
   if (!renderers || options.idPrefix !== undefined) return options;
-  const names = CONTROL_RENDERERS.filter((name) => renderers[name]?.render);
-  if (!names.length) return options;
-  const prefix = `carve-${instance.replace(/[^A-Za-z0-9_-]/g, "")}-`;
-  const own = names.map((name): [string, Renderer] => {
-    const renderer = renderers[name]!;
-    return [name, { ...renderer, render: (node, host) => separated(renderer.render!(node, host), prefix) }];
-  });
-  return { ...options, renderers: { ...renderers, ...Object.fromEntries(own) } };
+  const own: { -readonly [name in keyof typeof renderers]: (typeof renderers)[name] } = {};
+  for (const name of CONTROL_RENDERERS) {
+    const renderer = renderers[name];
+    const render = renderer?.render;
+    if (!renderer || !render) continue;
+    own[name] = {
+      ...renderer,
+      // The engine still counts the groups and keeps clear of the ids in the document.
+      render: (node, host) =>
+        render(
+          node,
+          Object.create(host, {
+            nextId: {
+              value: (prefix: string, suffixes?: readonly string[]) =>
+                host.nextId(`carve-${encoded(instance)}-${prefix}`, suffixes),
+            },
+          }) as typeof host,
+        ),
+    };
+  }
+  return Object.keys(own).length ? { ...options, renderers: { ...renderers, ...own } } : options;
 }
