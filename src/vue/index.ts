@@ -1,12 +1,14 @@
 import {
   computed,
   defineComponent,
+  getCurrentInstance,
   h,
   useAttrs,
   type ComputedRef,
   type MaybeRefOrGetter,
   type PropType,
 } from "vue";
+import * as Vue from "vue";
 import { toValue } from "vue";
 import {
   renderCarveHtml,
@@ -17,6 +19,7 @@ import {
   CARVE_ENGINE_VERSION,
   CARVE_SPEC_VERSION,
 } from "../core/index.js";
+import { separateControls } from "../core/controls.js";
 
 export type { CarveOptions, CarveReportOptions, CarveRenderResult };
 export {
@@ -26,18 +29,29 @@ export {
   CARVE_SPEC_VERSION,
 };
 
+let lastInstance = 0;
+/** Vue 3.5 has an id that is the same on the server and in the browser. Older versions lack the export, which a bundler must not see. */
+function instanceId(): string {
+  const useId = Reflect.get(Vue, "useId") as (() => string) | undefined;
+  return (getCurrentInstance() && useId?.()) || `n${++lastInstance}`;
+}
+
 /**
  * Vue composable: reactive Carve -> HTML rendering.
  *
  * Accepts plain values, refs, or getters for both `source` and `options`
  * (via `toValue`), returning a `ComputedRef<string>` of the sanitized HTML.
- * Isomorphic - runs in Node (SSR) and the browser.
+ * Isomorphic - runs in Node (SSR) and the browser. The ids of tab controls are
+ * unique to the calling component.
  */
 export function useCarveHtml(
   source: MaybeRefOrGetter<string>,
   options?: MaybeRefOrGetter<CarveOptions | undefined>,
 ): ComputedRef<string> {
-  return computed(() => renderCarveHtml(toValue(source), toValue(options)));
+  const instance = instanceId();
+  return computed(() =>
+    renderCarveHtml(toValue(source), separateControls(toValue(options), instance)),
+  );
 }
 
 // The leading dot is Vue's spelling of the `.prop` modifier.
@@ -73,7 +87,10 @@ export const Carve = defineComponent({
   },
   setup(props) {
     const attrs = useAttrs();
-    const html = computed(() => renderCarveHtml(props.source, props.options));
+    const html = useCarveHtml(
+      () => props.source,
+      () => props.options,
+    );
     return () => {
       const wrapperAttrs = Object.fromEntries(
         Object.entries(attrs).filter(([name]) => !CONTENT_ATTRS.test(name)),
