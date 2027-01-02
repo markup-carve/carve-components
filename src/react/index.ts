@@ -1,6 +1,7 @@
 import {
   createElement,
   forwardRef,
+  useId,
   useMemo,
   type ComponentPropsWithoutRef,
   type ElementType,
@@ -16,6 +17,7 @@ import {
   CARVE_ENGINE_VERSION,
   CARVE_SPEC_VERSION,
 } from "../core/index.js";
+import { separateControls } from "../core/controls.js";
 
 export type { CarveOptions, CarveReportOptions, CarveRenderResult };
 export {
@@ -31,9 +33,14 @@ export {
  * Recomputes only when `source` or the identity of `options` changes. For a
  * stable result across renders, pass a stable `options` object (e.g. module
  * constant or `useMemo`d). Runs in Node and the browser (no DOM access).
+ * The ids of tab controls are unique to the calling component.
  */
 export function useCarveHtml(source: string, options?: CarveOptions): string {
-  return useMemo(() => renderCarveHtml(source, options), [source, options]);
+  const instance = useId();
+  return useMemo(
+    () => renderCarveHtml(source, separateControls(options, instance)),
+    [source, options, instance],
+  );
 }
 
 type CarveOwnProps<E extends ElementType> = {
